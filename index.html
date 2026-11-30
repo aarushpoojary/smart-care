@@ -185,7 +185,7 @@ onclick="alert('Health Awareness demo coming soon!')">
        <input type="text" placeholder="Enter your full name" required>
 <input type="email" placeholder="Enter your email" required>
 <input type="password" placeholder="Enter your password" required>
-        <button onclick="alert('Demo login submitted!')">
+        <button type="button" onclick="validateLogin()">
             Continue
         </button>
 
@@ -292,6 +292,18 @@ function switchLogin(mode) {
 
     }
 
+}
+function validateLogin() {
+    const inputs = document.querySelectorAll(".login-box input");
+
+    for (const input of inputs) {
+        if (input.style.display !== "none" && !input.value.trim()) {
+            alert("Please fill in all required fields.");
+            return;
+        }
+    }
+
+    alert("Demo successful! This is a prototype. No account has been created.");
 }
 </script>
 </body> 
