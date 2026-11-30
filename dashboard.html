@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyCare | Patient Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .dashboard-page {
+            min-height: 100vh;
+            padding: 35px 7%;
+            background: var(--background);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .dashboard-header h1 {
+            color: var(--navy);
+        }
+
+        .dashboard-header p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .dashboard-header button {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .welcome-card {
+            background: linear-gradient(120deg, #172554, #2563EB);
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-card p {
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(23,37,84,0.05);
+        }
+
+        .dashboard-card h3 {
+            color: var(--navy);
+            margin: 12px 0;
+        }
+
+        .dashboard-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .dashboard-card button {
+            margin-top: 18px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .dashboard-icon {
+            font-size: 30px;
+        }
+
+        .dashboard-section {
+            margin-top: 35px;
+        }
+
+        .dashboard-section h2 {
+            color: var(--navy);
+            margin-bottom: 18px;
+        }
+
+        .appointment-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            color: var(--muted);
+        }
+
+        @media(max-width: 800px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-header {
+                gap: 15px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-page">
+
+    <header class="dashboard-header">
+        <div>
+            <h1>EasyCare Dashboard</h1>
+            <p>Your personal healthcare space</p>
+        </div>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <section class="welcome-card">
+        <h2>Welcome back, User! 👋</h2>
+        <p>Manage your appointments and explore your healthcare services in one place.</p>
+    </section>
+
+    <section class="dashboard-grid">
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">🏥</div>
+            <h3>Find Hospitals</h3>
+            <p>Explore hospitals and healthcare facilities.</p>
+            <button onclick="location.href='index.html#hospitals'">Explore Hospitals</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">📅</div>
+            <h3>Appointments</h3>
+            <p>Request and manage your appointments.</p>
+            <button onclick="showAppointments()">View Appointments</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">❤️</div>
+            <h3>Health Records</h3>
+            <p>View your demo health information.</p>
+            <button onclick="showHealthRecords()">View Records</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">🩺</div>
+            <h3>Health Services</h3>
+            <p>Explore available healthcare services.</p>
+            <button onclick="showServices()">Explore Services</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">👤</div>
+            <h3>My Profile</h3>
+            <p>View your demo patient profile.</p>
+            <button onclick="showProfile()">View Profile</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="dashboard-icon">🔔</div>
+            <h3>Notifications</h3>
+            <p>Stay updated with your demo activities.</p>
+            <button onclick="showNotifications()">View Notifications</button>
+        </div>
+
+    </section>
+
+    <section class="dashboard-section">
+        <h2>My Activity</h2>
+        <div class="appointment-box" id="activity">
+            Welcome to EasyCare! Your dashboard activities will appear here.
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function showAppointments() {
+        document.getElementById("activity").innerHTML =
+            "You have no appointments yet. You can request one through the appointment section.";
+    }
+
+    function showHealthRecords() {
+        document.getElementById("activity").innerHTML =
+            "Your demo health records will appear here. No real medical information is stored.";
+    }
+
+    function showServices() {
+        document.getElementById("activity").innerHTML =
+            "Available services: Hospital discovery, appointment requests and health information.";
+    }
+
+    function showProfile() {
+        document.getElementById("activity").innerHTML =
+            "Patient Name: User<br>Account Type: Demo Patient";
+    }
+
+    function showNotifications() {
+        document.getElementById("activity").innerHTML =
+            "You are all caught up! No new demo notifications.";
+    }
+
+    function logout() {
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

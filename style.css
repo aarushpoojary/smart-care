@@ -335,13 +335,15 @@ footer {
     cursor: pointer;
 }
 
-.hospital-cards {
+ .hospital-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 25px;
 }
 
 .hospital-card {
+    display: block;
     background: white;
     padding: 28px;
     border-radius: 16px;
@@ -615,4 +617,9 @@ footer {
 .login-tabs button:hover {
     background: #2563EB;
     color: white;
+}
+@media (max-width: 768px) {
+    .hospital-cards {
+        grid-template-columns: 1fr;
+    }
 }

@@ -392,7 +392,15 @@ function validateLogin() {
         }
     }
 
-    alert("Demo successful! This is a prototype. No account has been created.");
+    const email = inputs[1].value.trim();
+    const password = inputs[2].value;
+
+    if (email === "demo@easycare.com" && password === "EasyCare123") {
+        sessionStorage.setItem("easycareDemoLoggedIn", "true");
+        window.location.href = "dashboard.html";
+    } else {
+        alert("Invalid demo email or password. Please try again.");
+    }
 }
 </script>
 </body> 
