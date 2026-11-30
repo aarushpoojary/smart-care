@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyCare | Find Hospitals</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .hospital-page {
+            min-height: 100vh;
+            padding: 30px 7%;
+            background: var(--background);
+        }
+
+        .hospital-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .hospital-header h1 {
+            color: var(--navy);
+        }
+
+        .back-btn {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .hospital-intro {
+            margin-bottom: 25px;
+        }
+
+        .hospital-intro h2 {
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .hospital-intro p {
+            color: var(--muted);
+        }
+
+        .hospital-search {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            margin-bottom: 25px;
+        }
+
+        .hospital-directory {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .directory-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+        }
+
+        .directory-card h3 {
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .directory-card p {
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .directory-card button {
+            margin-top: 12px;
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media(max-width:700px) {
+            .hospital-directory {
+                grid-template-columns: 1fr;
+            }
+
+            .hospital-header {
+                gap: 15px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="hospital-page">
+
+    <header class="hospital-header">
+        <h1>EasyCare Hospitals</h1>
+
+        <button class="back-btn"
+            onclick="location.href='dashboard.html'">
+            ← Back to Dashboard
+        </button>
+    </header>
+
+    <section class="hospital-intro">
+        <h2>Find the Right Hospital for You</h2>
+        <p>Explore healthcare facilities across Bengaluru.</p>
+    </section>
+
+    <input
+        type="text"
+        class="hospital-search"
+        id="hospitalSearch"
+        placeholder="Search hospital by name or location..."
+        oninput="searchHospitals()"
+    >
+
+    <section class="hospital-directory" id="hospitalDirectory">
+
+       <div class="directory-card">
+    <h3>Victoria Hospital</h3>
+    <p>📍 Fort, Bengaluru</p>
+    <p>Government multi-speciality hospital</p>
+    <button onclick="takeAppointment('Victoria Hospital')">
+        Take Appointment
+    </button>
+</div>
+
+<div class="directory-card">
+    <h3>Bowring and Lady Curzon Hospital</h3>
+    <p>📍 Shivajinagar, Bengaluru</p>
+    <p>Government general hospital</p>
+    <button onclick="takeAppointment('Bowring and Lady Curzon Hospital')">
+        Take Appointment
+    </button>
+</div>
+
+<div class="directory-card">
+    <h3>Jayadeva Institute of Cardiovascular Sciences</h3>
+    <p>📍 Bannerghatta Road, Bengaluru</p>
+    <p>Specialised cardiac care</p>
+    <button onclick="takeAppointment('Jayadeva Hospital')">
+        Take Appointment
+    </button>
+</div>
+
+<div class="directory-card">
+    <h3>St. John's Medical College Hospital</h3>
+    <p>📍 Koramangala, Bengaluru</p>
+    <p>Multi-speciality healthcare</p>
+    <button onclick="takeAppointment('St. John’s Hospital')">
+        Take Appointment
+    </button>
+</div>
+    </section>
+
+</div>
+<script>
+function searchHospitals() {
+    const search = document.getElementById("hospitalSearch").value.toLowerCase();
+    const cards = document.querySelectorAll(".directory-card");
+
+    cards.forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(search)
+            ? "block"
+            : "none";
+    });
+}
+
+function takeAppointment(hospitalName) {
+    const patientName = prompt("Enter your name:");
+
+    if (!patientName || !patientName.trim()) {
+        alert("Please enter your name.");
+        return;
+    }
+
+    const date = prompt("Enter your preferred appointment date:");
+
+    if (!date || !date.trim()) {
+        alert("Please enter a preferred date.");
+        return;
+    }
+
+    alert(
+        "Demo appointment request received!\\n\\nHospital: " +
+        hospitalName +
+        "\\nPatient: " + patientName +
+        "\\nPreferred date: " + date +
+        "\\n\\nThis is a prototype. No real appointment has been booked."
+    );
+}
+</script>
+</body>
+</html>
