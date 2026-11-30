@@ -151,29 +151,14 @@ onclick="alert('Health Awareness demo coming soon!')">
     <div class="hospital-search">
         <input type="text" id="hospitalSearch"
             placeholder="Search by hospital name or location...">
-        <button onclick="searchHospitals()">Search</button>
+        <button onclick="searchHospital()">Search</button>
     </div>
 
     <div class="hospital-cards" id="hospitalList">
-
-        <div class="hospital-card">
-            <span class="hospital-icon">🏥</span>
-            <h3>Gottigere UPHC</h3>
-            <p>Gottigere, Bengaluru</p>
-            <span class="hospital-type">Primary Healthcare</span>
-            <button onclick="alert('Hospital details coming soon!')">View Details</button>
-        </div>
-
-        <div class="hospital-card">
-            <span class="hospital-icon">🏥</span>
-            <h3>City Care Hospital</h3>
-            <p>Bengaluru</p>
-            <span class="hospital-type">Demo Hospital</span>
-            <button onclick="alert('Hospital details coming soon!')">View Details</button>
-        </div>
-
-        
-    </div>
+    <p id="hospitalPlaceholder">
+        Bengaluru hospitals will appear here.
+    </p>
+</div>
 </section>
 <!-- EasyCare LOGIN POPUP -->
 
@@ -197,12 +182,9 @@ onclick="alert('Health Awareness demo coming soon!')">
 
 </div>
 
-        <input type="text" placeholder="Enter your full name">
-
-        <input type="email" placeholder="Enter your email">
-
-        <input type="password" placeholder="Enter your password">
-
+       <input type="text" placeholder="Enter your full name" required>
+<input type="email" placeholder="Enter your email" required>
+<input type="password" placeholder="Enter your password" required>
         <button onclick="alert('Demo login submitted!')">
             Continue
         </button>
@@ -232,12 +214,9 @@ onclick="alert('Health Awareness demo coming soon!')">
     </footer>
 <script>
 function searchHospital() {
-
     const input = document.getElementById("hospitalSearch");
-    const message = document.getElementById("searchMessage");
-
+    const message = document.getElementById("hospitalPlaceholder");
     const query = input.value.trim().toLowerCase();
-
     const hospitals = document.querySelectorAll(".hospital-card");
 
     if (query === "") {
@@ -248,22 +227,18 @@ function searchHospital() {
     let count = 0;
 
     hospitals.forEach(hospital => {
-
         const match = hospital.textContent.toLowerCase().includes(query);
-
         hospital.style.display = match ? "" : "none";
 
-        if (match) {
-            count++;
-        }
-
+        if (match) count++;
     });
 
     message.textContent = count > 0
         ? count + " matching hospital(s) found."
-        : "No matching demo hospitals found.";
-
+        : "No matching hospitals found in Bengaluru.";
 }
+
+   
 // OPEN LOGIN POPUP
 
 function showLogin() {
