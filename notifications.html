@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyCare | Notifications</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .notifications-page {
+            min-height: 100vh;
+            padding: 35px 7%;
+            background: var(--background);
+        }
+
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .notifications-header h1 {
+            color: var(--navy);
+        }
+
+        .back-btn {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .notifications-welcome {
+            background: linear-gradient(120deg, #172554, #2563EB);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .notification-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            margin-bottom: 16px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .notification-icon {
+            font-size: 28px;
+        }
+
+        .notification-card h3 {
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .notification-card p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .demo-note {
+            margin-top: 25px;
+            padding: 15px;
+            background: #EFF6FF;
+            color: #1E40AF;
+            border-radius: 10px;
+        }
+
+        @media(max-width:700px) {
+            .notifications-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="notifications-page">
+
+    <header class="notifications-header">
+        <h1>My Notifications 🔔</h1>
+
+        <button class="back-btn"
+            onclick="location.href='dashboard.html'">
+            ← Back to Dashboard
+        </button>
+    </header>
+
+    <section class="notifications-welcome">
+        <h2>Stay Updated with EasyCare</h2>
+        <p>Your healthcare updates and important information in one place.</p>
+    </section>
+
+    <div class="notification-card">
+        <div class="notification-icon">📅</div>
+        <div>
+            <h3>Appointment Updates</h3>
+            <p>Your demo appointment requests can be viewed in My Appointments.</p>
+            <p><a href="appointments.html">View Appointments</a></p>
+        </div>
+    </div>
+
+    <div class="notification-card">
+        <div class="notification-icon">👤</div>
+        <div>
+            <h3>Profile Information</h3>
+            <p>You can review and update your demo profile information.</p>
+            <p><a href="profile.html">View Profile</a></p>
+        </div>
+    </div>
+
+    <div class="notification-card">
+        <div class="notification-icon">🏥</div>
+        <div>
+            <h3>EasyCare Announcement</h3>
+            <p>Explore hospitals and healthcare information through the EasyCare platform.</p>
+            <p><a href="hospitals.html">Explore Hospitals</a></p>
+        </div>
+    </div>
+
+    <div class="notification-card">
+        <div class="notification-icon">❤️</div>
+        <div>
+            <h3>Health Awareness</h3>
+            <p>Explore general health awareness information and wellness tips.</p>
+            <p><a href="awareness.html">Explore Health Awareness</a></p>
+        </div>
+    </div>
+
+    <div class="demo-note">
+        <strong>Prototype Notice:</strong>
+        These are sample notifications. Live alerts and real-time updates are not enabled.
+    </div>
+
+</div>
+
+</body>
+</html>
