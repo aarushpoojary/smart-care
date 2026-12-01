@@ -194,13 +194,25 @@ function takeAppointment(hospitalName) {
         return;
     }
 
-    alert(
-        "Demo appointment request received!\\n\\nHospital: " +
-        hospitalName +
-        "\\nPatient: " + patientName +
-        "\\nPreferred date: " + date +
-        "\\n\\nThis is a prototype. No real appointment has been booked."
+    const appointment = {
+        hospital: hospitalName,
+        patient: patientName.trim(),
+        date: date.trim(),
+        status: "Pending"
+    };
+
+    let appointments = JSON.parse(
+        localStorage.getItem("easycareAppointments") || "[]"
     );
+
+    appointments.push(appointment);
+
+    localStorage.setItem(
+        "easycareAppointments",
+        JSON.stringify(appointments)
+    );
+
+    alert("Your demo appointment request has been saved!");
 }
 </script>
 </body>
