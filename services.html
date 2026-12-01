@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyCare | Health Services</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .services-page {
+            min-height: 100vh;
+            padding: 35px 7%;
+            background: var(--background);
+        }
+
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .services-header h1 {
+            color: var(--navy);
+        }
+
+        .back-btn, .service-btn {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .services-welcome {
+            background: linear-gradient(120deg, #172554, #2563EB);
+            color: white;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+        }
+
+        .service-card h3 {
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .service-btn {
+            margin-top: 18px;
+        }
+
+        .services-note {
+            margin-top: 25px;
+            padding: 16px;
+            background: #EFF6FF;
+            color: #1E40AF;
+            border-radius: 10px;
+        }
+
+        @media(max-width:700px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="services-page">
+
+    <header class="services-header">
+        <h1>EasyCare Health Services</h1>
+
+        <button class="back-btn"
+            onclick="location.href='dashboard.html'">
+            ← Back to Dashboard
+        </button>
+    </header>
+
+    <section class="services-welcome">
+        <h2>Healthcare at Your Fingertips</h2>
+        <p>Explore healthcare information and services through EasyCare.</p>
+    </section>
+
+    <section class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🏥</div>
+            <h3>Hospital Discovery</h3>
+            <p>Explore hospitals and healthcare facilities across Bengaluru.</p>
+            <button class="service-btn"
+                onclick="location.href='hospitals.html'">
+                Find Hospitals
+            </button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📅</div>
+            <h3>Appointment Requests</h3>
+            <p>View your saved demo appointment requests.</p>
+            <button class="service-btn"
+                onclick="location.href='appointments.html'">
+                My Appointments
+            </button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">❤️</div>
+            <h3>Health Awareness</h3>
+            <p>Learn about preventive healthcare and healthy living.</p>
+            <button class="service-btn"
+                onclick="alert('Health awareness content will be added soon.')">
+                Explore
+            </button>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📁</div>
+            <h3>Health Records</h3>
+            <p>Access the sample health records section of EasyCare.</p>
+            <button class="service-btn"
+                onclick="location.href='records.html'">
+                View Records
+            </button>
+        </div>
+
+    </section>
+
+    <div class="services-note">
+        <strong>Prototype Notice:</strong>
+        EasyCare is a demonstration platform. These features do not replace professional medical services.
+    </div>
+
+</div>
+
+</body>
+</html>
