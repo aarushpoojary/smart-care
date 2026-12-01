@@ -133,8 +133,34 @@ function displayAppointments() {
             <p>Patient: ${item.patient}</p>
             <p>Preferred Date: ${item.date}</p>
             <p>Status: <strong>${item.status}</strong></p>
+
+            <button class="new-btn"
+                onclick="cancelAppointment(${index})">
+                Cancel Appointment
+            </button>
         </div>
     `).join("");
+}
+
+function cancelAppointment(index) {
+    const confirmCancel = confirm(
+        "Are you sure you want to cancel this appointment request?"
+    );
+
+    if (!confirmCancel) return;
+
+    let appointments = JSON.parse(
+        localStorage.getItem("easycareAppointments") || "[]"
+    );
+
+    appointments.splice(index, 1);
+
+    localStorage.setItem(
+        "easycareAppointments",
+        JSON.stringify(appointments)
+    );
+
+    displayAppointments();
 }
 
 displayAppointments();
