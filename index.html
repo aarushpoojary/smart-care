@@ -77,19 +77,19 @@
             </div>
 
            <div class="service-card" id="appointments"
-onclick="alert('Appointment booking demo coming soon!')">
+onclick="requireLogin()"
                 <h3>📅 Appointments</h3>
                 <p>Request appointments at your preferred hospital.</p>
             </div>
 
             <div class="service-card"
-onclick="alert('Health Records demo coming soon!')">
+onclick="requireLogin()"
                 <h3>📋 Health Records</h3>
                 <p>Keep your health information organised.</p>
             </div>
 
             <div class="service-card"
-onclick="alert('Health Awareness demo coming soon!')">
+onclick="requireLogin()"
                 <h3>💙 Health Awareness</h3>
                 <p>Learn about preventive care and healthy living.</p>
             </div>
@@ -332,6 +332,10 @@ function searchHospital() {
 
 function showLogin() {
     document.getElementById("loginModal").style.display = "flex";
+}
+function requireLogin() {
+    alert("Login Required! Please log in to access this feature.");
+    showLogin();
 }
 
 // CLOSE LOGIN POPUP
