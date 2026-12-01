@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyCare | Health Records</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .records-page {
+            min-height: 100vh;
+            padding: 35px 7%;
+            background: var(--background);
+        }
+
+        .records-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .records-header h1 {
+            color: var(--navy);
+        }
+
+        .back-btn {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .records-welcome {
+            background: linear-gradient(120deg, #172554, #2563EB);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .records-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .record-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+        }
+
+        .record-card h3 {
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .record-card p {
+            color: var(--muted);
+            margin: 10px 0;
+        }
+
+        .demo-note {
+            margin-top: 25px;
+            padding: 15px;
+            background: #EFF6FF;
+            color: #1E40AF;
+            border-radius: 10px;
+        }
+
+        @media(max-width:700px) {
+            .records-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .records-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="records-page">
+
+    <header class="records-header">
+        <h1>My Health Records ❤️</h1>
+
+        <button class="back-btn"
+            onclick="location.href='dashboard.html'">
+            ← Back to Dashboard
+        </button>
+    </header>
+
+    <section class="records-welcome">
+        <h2>Your Health Information</h2>
+        <p>Keep your healthcare information organised in one place.</p>
+    </section>
+
+    <section class="records-grid">
+
+        <div class="record-card">
+            <h3>👤 Patient Information</h3>
+            <p>Name: Demo Patient</p>
+            <p>Account: Demo Account</p>
+            <p>Record Type: Sample</p>
+        </div>
+
+        <div class="record-card">
+            <h3>🩺 Medical History</h3>
+            <p>No medical history has been added.</p>
+            <p>This section is for demonstration.</p>
+        </div>
+
+        <div class="record-card">
+            <h3>📋 Previous Visits</h3>
+            <p>No previous visits available.</p>
+        </div>
+
+        <div class="record-card">
+            <h3>📁 Medical Reports</h3>
+            <p>No medical reports uploaded.</p>
+            <p>Report management is a future feature.</p>
+        </div>
+
+    </section>
+
+    <div class="demo-note">
+        <strong>Prototype Notice:</strong>
+        This page contains sample information only.
+        No real patient or medical records are stored.
+    </div>
+
+</div>
+
+</body>
+</html>
